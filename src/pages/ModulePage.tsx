@@ -7,7 +7,7 @@ import { PageHero } from '../components/PageHero'
 import { FeatureBanner } from '../components/FeatureBanner'
 
 const visualByModule: Record<ModuleKey,string> = {
-  receive:'/media/flow_detail_bg.png', inventory:'/media/benefits_detail_bg.png', drone:'/media/platform_detail_bg.png', tunnel:'/media/platform_detail_bg.png', dock:'/media/cover_detail_bg.png', load:'/media/strategy_detail_bg.png', connect:'/media/arch_detail_bg.png', analytics:'/media/benefits_detail_bg.png'
+  receive:'/media/logistics-dock.webp', inventory:'/media/logistics-inventory.webp', drone:'/media/logistics-dock.webp', tunnel:'/media/logistics-dock.webp', dock:'/media/logistics-dock.webp', load:'/media/logistics-dock.webp', connect:'/media/logistics-dock.webp', analytics:'/media/logistics-inventory.webp'
 }
 
 export function ModulePage({locale,module}:{locale:Locale;module:ModuleKey}) {

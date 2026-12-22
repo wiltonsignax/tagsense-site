@@ -4,7 +4,7 @@ Website institucional/comercial da TagSense, construído em React + TypeScript +
 
 ## Arquitetura
 
-- Frontend: React + TypeScript + Vite
+- Frontend: React 19.3 + TypeScript 7.1 + Vite 8.4, rotas sob demanda e imagens WebP
 - Hospedagem: Cloudflare Pages
 - API de leads: Cloudflare Pages Functions (`/api/leads`)
 - Anti-spam: Cloudflare Turnstile
@@ -22,7 +22,7 @@ Website institucional/comercial da TagSense, construído em React + TypeScript +
 ## Desenvolvimento local
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -50,7 +50,7 @@ Crie um projeto Pages conectado ao repositório Git:
 - Framework preset: Vite
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Node.js: 22+
+- Node.js: 22.12+ (22 LTS ou 24 LTS)
 
 Variáveis de build:
 
@@ -89,3 +89,7 @@ A tabela já guarda:
 - campos `crm_external_id`, `crm_synced_at` e `crm_sync_error`
 
 A futura integração pode ser feita na própria Function após inserir no Supabase, ou por um Worker/cron/webhook separado para manter o site desacoplado do CRM.
+
+## Modernização
+
+A interface usa CSS responsivo, carregamento de páginas sob demanda e WebP. As imagens são conceituais geradas para o site, não fotografias de instalação de cliente. A demonstração Dock trabalha exclusivamente com dados fictícios no navegador. O formulário preserva a API existente e só confirma envio se o servidor devolver sucesso explícito.

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 declare global {
   interface Window {
@@ -11,29 +11,38 @@ declare global {
 
 export function Turnstile({ onToken }:{onToken:(token:string)=>void}) {
   const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined
-  const id = useId().replace(/:/g,'')
+  const node = useRef<HTMLDivElement>(null)
   const widgetId = useRef<string | null>(null)
 
   useEffect(() => {
     if (!siteKey) return
+    let active=true
     const render = () => {
-      if (!window.turnstile || widgetId.current) return
-      widgetId.current = window.turnstile.render(`#${id}`, {
+      if (!active || !window.turnstile || !node.current || widgetId.current) return
+      widgetId.current = window.turnstile.render(node.current, {
         sitekey: siteKey,
         theme: 'dark',
-        callback: (token: string) => onToken(token),
-        'expired-callback': () => onToken(''),
-        'error-callback': () => onToken(''),
+        callback: (token: string) => {if(active) onToken(token)},
+        'expired-callback': () => {if(active) onToken('')},
+        'error-callback': () => {if(active) onToken('')},
       })
     }
-    const existing = document.querySelector('script[data-tagsense-turnstile]') as HTMLScriptElement | null
-    if (existing) { render(); existing.addEventListener('load', render); return () => existing.removeEventListener('load', render) }
-    const s=document.createElement('script')
-    s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-    s.async=true; s.defer=true; s.dataset.tagsenseTurnstile='true'; s.addEventListener('load',render); document.head.appendChild(s)
-    return () => s.removeEventListener('load',render)
-  }, [id, siteKey, onToken])
+    let script=document.querySelector('script[data-tagsense-turnstile]') as HTMLScriptElement | null
+    if(!script) {
+      script=document.createElement('script')
+      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      script.async=true; script.defer=true; script.dataset.tagsenseTurnstile='true'; document.head.appendChild(script)
+    }
+    script.addEventListener('load',render)
+    render()
+    return () => {
+      active=false
+      script?.removeEventListener('load',render)
+      if(widgetId.current) window.turnstile?.remove?.(widgetId.current)
+      widgetId.current=null
+    }
+  }, [siteKey, onToken])
 
-  if (!siteKey) return <div className="form-help">Turnstile: configure VITE_TURNSTILE_SITE_KEY no Cloudflare para ativar a proteção anti-spam.</div>
-  return <div id={id}/>
+  if (!siteKey) return null
+  return <div ref={node}/>
 }

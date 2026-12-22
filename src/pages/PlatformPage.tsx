@@ -15,7 +15,7 @@ export function PlatformPage({locale}:{locale:Locale}) {
   const subtitle=locale==='pt'?'Uma camada de inteligência RFID entre a operação física e os sistemas de gestão.':locale==='en'?'An RFID intelligence layer between physical operations and management systems.':'Una capa de inteligencia RFID entre la operación física y los sistemas de gestión.'
   return <>
     <SEO locale={locale} title={`${title} | TagSense`} description={subtitle} path={location.pathname}/>
-    <PageHero eyebrow={c.platform.eyebrow} title={title} subtitle={subtitle} image="/media/platform_detail_bg.png"/>
+    <PageHero eyebrow={c.platform.eyebrow} title={title} subtitle={subtitle} image="/media/logistics-dock.webp"/>
 
     <section className="section platform-opening"><div className="container">
       <div className="section-head"><div><div className="eyebrow">{locale==='pt'?'UM NÚCLEO. OITO MÓDULOS.':locale==='en'?'ONE CORE. EIGHT MODULES.':'UN NÚCLEO. OCHO MÓDULOS.'}</div><h2>{c.platform.title}</h2></div><p>{c.platform.subtitle}</p></div>
@@ -26,7 +26,7 @@ export function PlatformPage({locale}:{locale:Locale}) {
       eyebrow="TAGSENSE EVENT ENGINE"
       title={locale==='pt'?'A leitura só ganha valor quando vira contexto.':locale==='en'?'A read only becomes valuable when it gains context.':'Una lectura solo gana valor cuando obtiene contexto.'}
       body={locale==='pt'?'EPC, antena, sequência, horário, localização, carga ativa e regras operacionais são combinados para transformar sinais RFID em eventos físicos confiáveis.':locale==='en'?'EPC, antenna, sequence, timestamp, location, active load and operational rules are combined to turn RFID signals into trusted physical events.':'EPC, antena, secuencia, hora, ubicación, carga activa y reglas operativas se combinan para convertir señales RFID en eventos físicos confiables.'}
-      image="/media/arch_detail_bg.png"
+      image="/media/logistics-dock.webp"
       href={modulePath(locale,'connect')}
       cta={locale==='pt'?'Conhecer Connect':locale==='en'?'Explore Connect':'Conocer Connect'}
       icon={Waypoints}
@@ -42,7 +42,7 @@ export function PlatformPage({locale}:{locale:Locale}) {
       eyebrow="TAGSENSE DOCK"
       title={locale==='pt'?'Comece por um ponto onde o ROI pode ser medido.':locale==='en'?'Start where ROI can be measured.':'Empiece donde el ROI puede medirse.'}
       body={locale==='pt'?'A doca é a porta de entrada comercial: escopo controlado, integração objetiva e indicadores claros de erro, tempo e retrabalho.':locale==='en'?'The dock is the commercial entry point: controlled scope, focused integration and clear indicators for errors, time and rework.':'El muelle es el punto de entrada comercial: alcance controlado, integración objetiva e indicadores claros de error, tiempo y retrabajo.'}
-      image="/media/strategy_detail_bg.png"
+      image="/media/logistics-dock.webp"
       href={modulePath(locale,'dock')}
       cta={locale==='pt'?'Ver Dock':locale==='en'?'View Dock':'Ver Dock'}
       icon={RadioTower}
@@ -51,7 +51,7 @@ export function PlatformPage({locale}:{locale:Locale}) {
     />
 
     <section className="architecture-banner">
-      <div className="architecture-banner-media"><img src="/media/arch_detail_bg.png" alt="" aria-hidden="true"/></div>
+      <div className="architecture-banner-media"><img src="/media/logistics-dock.webp" alt="" aria-hidden="true"/></div>
       <div className="architecture-banner-overlay"/>
       <div className="container architecture-banner-content">
         <div className="section-head"><div><div className="eyebrow">{c.architecture.eyebrow}</div><h2>{c.architecture.title}</h2></div><p>{c.architecture.subtitle}</p></div>

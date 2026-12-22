@@ -1,7 +1,7 @@
-export function PageHero({ eyebrow, title, subtitle, image='/media/platform_detail_bg.png' }:{eyebrow:string;title:string;subtitle:string;image?:string}) {
+export function PageHero({ eyebrow, title, subtitle, image='/media/logistics-dock.webp' }:{eyebrow:string;title:string;subtitle:string;image?:string}) {
   return (
     <section className="page-hero">
-      <div className="visual"><img src={image} alt="" aria-hidden="true" /></div>
+      <div className="visual"><img fetchPriority="high" decoding="async" src={image} alt="" aria-hidden="true" /></div>
       <div className="container page-hero-layout">
         <div className="page-hero-copy">
           <div className="eyebrow">{eyebrow}</div>

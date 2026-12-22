@@ -15,7 +15,7 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20)
-    fn(); window.addEventListener('scroll', fn)
+    fn(); window.addEventListener('scroll', fn, {passive:true})
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
@@ -23,7 +23,13 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
     setMobileOpen(false)
     setSolutionsOpen(false)
     setCompanyOpen(false)
+    window.scrollTo({top:0,behavior:'instant'})
   }, [location.pathname])
+
+  useEffect(() => {
+    const close=(e:KeyboardEvent)=>{ if(e.key==='Escape'){setMobileOpen(false);setSolutionsOpen(false);setCompanyOpen(false)} };
+    window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)
+  },[])
 
   const setLocale = (next: Locale) => navigate(switchLocalePath(location.pathname, next))
   const implementationLabel = locale==='pt'?'Implantação':locale==='en'?'Deployment':'Implementación'
@@ -31,6 +37,7 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
 
   return (
     <>
+      <a className="ts-skip-link" href="#main-content">{locale==='pt'?'Ir para o conteúdo':locale==='en'?'Skip to content':'Ir al contenido'}</a>
       <header className={`header ${scrolled ? 'scrolled' : ''}`}>
         <div className="container nav">
           <Link className="brand" to={pathFor(locale, 'home')} aria-label="TagSense home">
@@ -41,7 +48,7 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
             <Link to={pathFor(locale, 'platform')}>{c.nav.platform}</Link>
 
             <div className="nav-solutions nav-popover" onMouseEnter={() => setSolutionsOpen(true)} onMouseLeave={() => setSolutionsOpen(false)}>
-              <button className="nav-popover-trigger" onClick={() => setSolutionsOpen(v => !v)}>
+              <button className="nav-popover-trigger" aria-expanded={solutionsOpen} onClick={() => setSolutionsOpen(v => !v)}>
                 {c.nav.solutions} <ChevronDown size={14}/>
               </button>
               {solutionsOpen && (
@@ -67,7 +74,7 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
             <Link to={pathFor(locale, 'benefits')}>{c.nav.benefits}</Link>
 
             <div className="nav-popover" onMouseEnter={() => setCompanyOpen(true)} onMouseLeave={() => setCompanyOpen(false)}>
-              <button className="nav-popover-trigger" onClick={() => setCompanyOpen(v => !v)}>
+              <button className="nav-popover-trigger" aria-expanded={companyOpen} onClick={() => setCompanyOpen(v => !v)}>
                 {c.nav.about} <ChevronDown size={14}/>
               </button>
               {companyOpen && (
@@ -83,14 +90,14 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
           <div className="nav-actions">
             <div className="lang-switch" aria-label="Language selector">
               {(['pt','en','es'] as Locale[]).map(l => (
-                <button key={l} className={l===locale?'active':''} onClick={() => setLocale(l)}>{localeLabels[l]}</button>
+                <button key={l} className={l===locale?'active':''} aria-pressed={l===locale} onClick={() => setLocale(l)}>{localeLabels[l]}</button>
               ))}
             </div>
             <Link className="btn btn-primary" to={pathFor(locale, 'contact')}>{c.nav.demo}</Link>
-            <button className="mobile-toggle" onClick={() => setMobileOpen(v=>!v)} aria-label="Open menu">{mobileOpen?<X/>:<Menu/>}</button>
+            <button className="mobile-toggle" onClick={() => setMobileOpen(v=>!v)} aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-label={locale==='pt'?'Menu':locale==='en'?'Menu':'Menú'}>{mobileOpen?<X/>:<Menu/>}</button>
           </div>
 
-          <div className={`mobile-menu ${mobileOpen?'open':''}`}>
+          <div id="mobile-navigation" className={`mobile-menu ${mobileOpen?'open':''}`}>
             <Link to={pathFor(locale, 'platform')}>{c.nav.platform}</Link>
             <span className="mobile-menu-title">{c.nav.solutions}</span>
             {modules.map((m: ModuleKey) => <Link key={m} to={modulePath(locale,m)}>TagSense {c.modules[m].name}</Link>)}
@@ -105,7 +112,7 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
           </div>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
       <Footer locale={locale}/>
     </>
   )

@@ -28,7 +28,7 @@ export async function submitLead(payload: LeadPayload) {
   })
 
   const data = await response.json().catch(() => ({}))
-  if (!response.ok) {
+  if (!response.ok || data?.ok !== true) {
     throw new Error(data?.error || 'Unable to submit lead')
   }
   return data

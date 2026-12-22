@@ -23,7 +23,7 @@ export function FeatureBanner({
   meta?:string[]
 }) {
   return <section className={`feature-banner ${reverse?'reverse':''}`}>
-    <div className="feature-banner-media"><img src={image} alt="" aria-hidden="true"/></div>
+    <div className="feature-banner-media"><img loading="lazy" decoding="async" src={image} alt="" aria-hidden="true"/></div>
     <div className="feature-banner-shade"/>
     <div className="container feature-banner-grid">
       <div className="feature-banner-copy">

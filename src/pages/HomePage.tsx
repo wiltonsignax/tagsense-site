@@ -1,102 +1,85 @@
-import { ArrowRight, Boxes, RadioTower } from 'lucide-react'
+import { useState } from 'react'
+import { Boxes, CheckCircle2, Cloud, Database, RadioTower, ScanLine, ShieldCheck, Truck, Unplug, Warehouse } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { type Locale } from '../content/site'
-import { getCopy, pathFor } from '../lib/i18n'
+import { type Locale, type ModuleKey } from '../content/site'
+import { getCopy, modulePath, pathFor } from '../lib/i18n'
 import { SEO } from '../components/SEO'
-import { HeroCarousel } from '../components/HeroCarousel'
 import { Flow } from '../components/Flow'
 import { Architecture } from '../components/Architecture'
+import { ModuleGrid } from '../components/ModuleGrid'
+
+const messages = {
+  pt: {
+    kicker:'INTELIGÊNCIA FÍSICA PARA LOGÍSTICA', title:'Controle o que acontece', accent:'no mundo real.', body:'Conecte RFID, Edge e sistemas de gestão para conferir mercadorias, identificar divergências e transformar movimentações em eventos auditáveis.', platform:'Conheça a plataforma', demo:'Agende uma demonstração', concept:'Imagem conceitual de uma doca RFID', layers:['Captura RFID','Decisão no Edge','Integração WMS / ERP / TMS'],
+    proof:'A operação física e o sistema, em sintonia.', proofBody:'O WMS registra a carga esperada. A TagSense foi projetada para validar o que efetivamente passa pela doca e indicar exceções antes da expedição.', example:'Simulação de conferência', expected:'Volumes esperados', read:'Volumes confirmados', missing:'Pendências', alert:'Divergência detectada: conferir antes da saída.', complete:'Todos os volumes confirmados neste cenário.', validate:'Simular leitura dos volumes restantes', reset:'Reiniciar cenário', assist:'Demonstração interativa · dados fictícios',
+    modules:'Uma plataforma. Toda a operação.', modulesBody:'Comece pelo ponto de maior impacto e evolua com módulos conectados ao mesmo núcleo de eventos.', more:'Explorar soluções', roadmap:'Em evolução', field:'Do chão do CD à gestão', fieldBody:'Leitores, coletores e portais RFID alimentam o contexto operacional. A arquitetura une captura física, regras, processamento local e integração com os sistemas existentes.', fieldCta:'Entenda a tecnologia', pilot:'Comece pela sua operação.', pilotBody:'Desenhamos uma prova de conceito com escopo, critérios de sucesso e indicadores antes de expandir. Fale com a TagSense.',
+  },
+  en: {
+    kicker:'PHYSICAL INTELLIGENCE FOR LOGISTICS', title:'Control what happens', accent:'in the real world.', body:'Connect RFID, Edge and business systems to verify goods, identify discrepancies and turn movements into auditable events.', platform:'Explore the platform', demo:'Book a demo', concept:'Concept image of an RFID dock', layers:['RFID capture','Edge decisions','WMS / ERP / TMS integration'],
+    proof:'Physical operations and systems, in sync.', proofBody:'The WMS records the expected load. TagSense is designed to validate what actually passes through the dock and flag exceptions before shipping.', example:'Verification simulation', expected:'Expected packages', read:'Confirmed packages', missing:'Pending', alert:'Discrepancy detected: verify before departure.', complete:'All packages confirmed in this scenario.', validate:'Simulate reading remaining packages', reset:'Reset scenario', assist:'Interactive demo · fictional data',
+    modules:'One platform. The entire operation.', modulesBody:'Start with the highest-impact point and expand with modules connected to the same event core.', more:'Explore solutions', roadmap:'In development', field:'From warehouse floor to management', fieldBody:'Readers, handhelds and RFID portals feed operational context. The architecture combines physical capture, rules, local processing and integration with existing systems.', fieldCta:'Explore the technology', pilot:'Start with your operation.', pilotBody:'We design a proof of concept with scope, success criteria and metrics before scaling. Talk to TagSense.',
+  },
+  es: {
+    kicker:'INTELIGENCIA FÍSICA PARA LOGÍSTICA', title:'Controle lo que ocurre', accent:'en el mundo real.', body:'Conecte RFID, Edge y sistemas de gestión para verificar mercancías, identificar divergencias y convertir movimientos en eventos auditables.', platform:'Conozca la plataforma', demo:'Agende una demo', concept:'Imagen conceptual de un muelle RFID', layers:['Captura RFID','Decisión en Edge','Integración WMS / ERP / TMS'],
+    proof:'La operación física y el sistema, en sintonía.', proofBody:'El WMS registra la carga esperada. TagSense está diseñada para validar lo que realmente pasa por el muelle e indicar excepciones antes de la expedición.', example:'Simulación de verificación', expected:'Volúmenes esperados', read:'Volúmenes confirmados', missing:'Pendientes', alert:'Divergencia detectada: comprobar antes de salir.', complete:'Todos los volúmenes confirmados en este escenario.', validate:'Simular lectura de los volúmenes restantes', reset:'Reiniciar escenario', assist:'Demo interactiva · datos ficticios',
+    modules:'Una plataforma. Toda la operación.', modulesBody:'Empiece por el punto de mayor impacto y avance con módulos conectados al mismo núcleo de eventos.', more:'Explorar soluciones', roadmap:'En evolución', field:'Del piso del CD a la gestión', fieldBody:'Lectores, colectores y portales RFID alimentan el contexto operativo. La arquitectura combina captura física, reglas, procesamiento local e integración con los sistemas existentes.', fieldCta:'Conozca la tecnología', pilot:'Empiece por su operación.', pilotBody:'Diseñamos una prueba de concepto con alcance, criterios de éxito e indicadores antes de expandir. Hable con TagSense.',
+  }
+}
+
+const featured: { key: ModuleKey; Icon: typeof RadioTower }[] = [
+  {key:'dock', Icon:RadioTower}, {key:'inventory', Icon:Warehouse}, {key:'tunnel', Icon:ScanLine}, {key:'load', Icon:Truck}
+]
 
 export function HomePage({locale}:{locale:Locale}) {
-  const c = getCopy(locale)
-  const location = useLocation()
-
-  const t = {
-    proofKicker: locale==='pt'?'A CAMADA DE VERDADE FÍSICA':locale==='en'?'THE PHYSICAL TRUTH LAYER':'LA CAPA DE VERDAD FÍSICA',
-    proofTitle: locale==='pt'?'O software sabe o que deveria acontecer. A TagSense sabe o que aconteceu.':locale==='en'?'Software knows what should happen. TagSense knows what happened.':'El software sabe lo que debería ocurrir. TagSense sabe lo que ocurrió.',
-    proofBody: locale==='pt'?'Entre o WMS e o chão da operação existe um mundo físico cheio de exceções. A TagSense conecta esse mundo aos sistemas, em tempo real.':locale==='en'?'Between the WMS and the warehouse floor there is a physical world full of exceptions. TagSense connects that world to your systems in real time.':'Entre el WMS y el piso de operación existe un mundo físico lleno de excepciones. TagSense conecta ese mundo con sus sistemas en tiempo real.',
-    platform: locale==='pt'?'PLATAFORMA TAGSENSE':locale==='en'?'TAGSENSE PLATFORM':'PLATAFORMA TAGSENSE',
-    platformTitle: locale==='pt'?'Não vendemos leitura RFID. Entregamos decisão operacional.':locale==='en'?'We do not sell RFID reads. We deliver operational decisions.':'No vendemos lecturas RFID. Entregamos decisiones operativas.',
-    platformBody: locale==='pt'?'Receive, Inventory, Drone, Tunnel, Dock, Load, Connect e Analytics compartilham o mesmo núcleo de eventos, regras e rastreabilidade.':locale==='en'?'Receive, Inventory, Drone, Tunnel, Dock, Load, Connect and Analytics share the same event, rules and traceability core.':'Receive, Inventory, Drone, Tunnel, Dock, Load, Connect y Analytics comparten el mismo núcleo de eventos, reglas y trazabilidad.',
-    flowBody: locale==='pt'?'A identidade física nasce no recebimento e acompanha a mercadoria até a expedição.':locale==='en'?'Physical identity starts at receiving and follows goods all the way to shipping.':'La identidad física nace en recepción y acompaña la mercancía hasta expedición.',
-    archBody: locale==='pt'?'Cloud para gestão. Edge para continuidade. RFID para capturar o mundo físico.':locale==='en'?'Cloud for management. Edge for continuity. RFID to capture the physical world.':'Cloud para gestión. Edge para continuidad. RFID para capturar el mundo físico.',
-    final: locale==='pt'?'Veja a TagSense aplicada à sua operação.':locale==='en'?'See TagSense applied to your operation.':'Vea TagSense aplicada a su operación.',
-    finalBody: locale==='pt'?'Agende uma conversa, escolha o primeiro ponto de controle e desenhe uma POC com indicadores claros antes de expandir.':locale==='en'?'Book a conversation, choose the first control point and design a POC with clear indicators before expanding.':'Agende una conversación, elija el primer punto de control y diseñe una POC con indicadores claros antes de expandir.'
-  }
-
+  const c=getCopy(locale); const t=messages[locale]; const location=useLocation()
   return <>
     <SEO locale={locale} title={c.meta.title} description={c.meta.description} path={location.pathname}/>
-
-    <HeroCarousel locale={locale}/>
-
-    <div className="home-feed">
-    <section className="editorial-proof">
-      <div className="container editorial-proof-grid">
-        <div className="editorial-index">02</div>
-        <div className="editorial-copy">
-          <div className="eyebrow">{t.proofKicker}</div>
-          <h2>{t.proofTitle}</h2>
-          <p>{t.proofBody}</p>
-        </div>
-        <div className="truth-console">
-          <div className="truth-console-row muted-row">
-            <span>WMS</span>
-            <strong>{locale==='pt'?'Carga esperada':locale==='en'?'Expected load':'Carga esperada'}</strong>
-            <b>1.286</b>
-          </div>
-          <div className="truth-console-divider"><span>VS</span></div>
-          <div className="truth-console-row active-row">
-            <span>TagSense</span>
-            <strong>{locale==='pt'?'Carga fisicamente confirmada':locale==='en'?'Physically confirmed load':'Carga confirmada físicamente'}</strong>
-            <b>1.284</b>
-          </div>
-          <div className="truth-alert"><RadioTower size={17}/>{locale==='pt'?'2 volumes ainda não confirmados':locale==='en'?'2 packages still unconfirmed':'2 volúmenes aún no confirmados'}</div>
-        </div>
+    <section className="ts-hero" aria-labelledby="home-title">
+      <img className="ts-hero-photo" src="/media/logistics-dock.webp" alt={t.concept} width="1672" height="941" fetchPriority="high"/>
+      <div className="ts-hero-overlay"/>
+      <div className="container ts-hero-content">
+        <span className="ts-kicker"><RadioTower size={18} aria-hidden="true"/>{t.kicker}</span>
+        <h1 id="home-title">{t.title}<br/><span>{t.accent}</span></h1>
+        <p>{t.body}</p>
+        <div className="hero-actions"><Link className="btn btn-primary" to={pathFor(locale,'contact')}>{t.demo}</Link><Link className="btn btn-secondary" to={pathFor(locale,'platform')}>{t.platform}</Link></div>
+        <div className="ts-hero-trust">{[RadioTower,Cloud,Database].map((Icon,i)=><span key={t.layers[i]}><Icon size={20} aria-hidden="true"/>{t.layers[i]}</span>)}</div>
       </div>
     </section>
-
-    <section className="platform-manifesto">
-      <div className="container platform-manifesto-grid">
-        <div className="editorial-index">03</div>
-        <div>
-          <div className="eyebrow">{t.platform}</div>
-          <h2>{t.platformTitle}</h2>
-          <p className="lead">{t.platformBody}</p>
-          <Link className="text-link" to={pathFor(locale,'platform')}>{locale==='pt'?'Conhecer a plataforma completa':locale==='en'?'Explore the full platform':'Conocer la plataforma completa'}<ArrowRight size={18}/></Link>
-        </div>
-        <div className="module-wordmark">
-          {['Receive','Inventory','Drone','Tunnel','Dock','Load','Connect','Analytics'].map((m,i)=><span key={m} className={i===4?'hot':''}>0{i+1} · {m}</span>)}
-        </div>
+    <section className="ts-proof section">
+      <div className="container ts-proof-grid">
+        <div><span className="ts-kicker">WMS + RFID + EDGE</span><h2>{t.proof}</h2><p className="lead">{t.proofBody}</p><Link className="text-link" to={modulePath(locale,'dock')}>TagSense Dock <RadioTower size={18}/></Link></div>
+        <DockSimulation locale={locale}/>
       </div>
     </section>
-
-    <section className="section flow-stage">
+    <section className="section ts-module-section">
       <div className="container">
-        <div className="section-head"><div><div className="eyebrow">{c.flow.eyebrow}</div><h2>{c.flow.title}</h2></div><p>{t.flowBody}</p></div>
-        <Flow locale={locale}/>
+        <div className="section-head"><div><span className="ts-kicker">TAGSENSE PLATFORM</span><h2>{t.modules}</h2></div><p>{t.modulesBody}</p></div>
+        <div className="ts-featured">{featured.map(({key,Icon})=><Link key={key} to={modulePath(locale,key)} className="ts-featured-card"><span className="ts-feature-icon"><Icon size={30}/></span><strong>TagSense {c.modules[key].name}</strong><p>{c.modules[key].short}</p><span className="ts-feature-label">{t.more}</span></Link>)}</div>
+        <ModuleGrid locale={locale} exclude={featured.map(x=>x.key)}/>
       </div>
     </section>
-
-    <section className="section alt home-architecture">
-      <div className="container">
-        <div className="section-head"><div><div className="eyebrow">{c.architecture.eyebrow}</div><h2>{c.architecture.title}</h2></div><p>{t.archBody}</p></div>
-        <div className="surface home-architecture-surface"><Architecture locale={locale}/></div>
+    <section className="ts-field section">
+      <div className="container ts-field-grid">
+        <figure><img src="/media/logistics-inventory.webp" alt={locale==='pt'?'Imagem conceitual de uma conferência com coletor RFID':locale==='en'?'Concept image of handheld RFID verification':'Imagen conceptual de verificación con colector RFID'} width="1672" height="941" loading="lazy"/><figcaption>RFID / EDGE / WMS</figcaption></figure>
+        <div><span className="ts-kicker"><Unplug size={18}/> CONNECTED OPERATIONS</span><h2>{t.field}</h2><p className="lead">{t.fieldBody}</p><Link className="btn btn-secondary" to={pathFor(locale,'technology')}>{t.fieldCta}</Link></div>
       </div>
     </section>
-
-    <section className="section compact home-final-cta">
-      <div className="container">
-        <div className="surface home-final-cta-card">
-          <div className="home-final-cta-icon"><Boxes size={34}/></div>
-          <div>
-            <div className="eyebrow">{locale==='pt'?'PRÓXIMO PASSO':locale==='en'?'NEXT STEP':'PRÓXIMO PASO'}</div>
-            <h2>{t.final}</h2>
-            <p>{t.finalBody}</p>
-          </div>
-          <div><Link className="btn btn-primary" to={pathFor(locale,'contact')}>{c.nav.demo}<ArrowRight size={18}/></Link></div>
-        </div>
-      </div>
-    </section>
-    </div>
+    <section className="section flow-stage"><div className="container"><div className="section-head"><div><span className="ts-kicker">{c.flow.eyebrow}</span><h2>{c.flow.title}</h2></div><p>{t.modulesBody}</p></div><Flow locale={locale}/></div></section>
+    <section className="section home-architecture"><div className="container"><div className="section-head"><div><span className="ts-kicker">{c.architecture.eyebrow}</span><h2>{c.architecture.title}</h2></div><p>{c.architecture.subtitle}</p></div><div className="surface home-architecture-surface"><Architecture locale={locale}/></div></div></section>
+    <section className="section compact home-final-cta"><div className="container ts-final"><div className="home-final-cta-icon"><Boxes size={32}/></div><div><span className="ts-kicker">TAGSENSE</span><h2>{t.pilot}</h2><p>{t.pilotBody}</p></div><Link className="btn btn-primary" to={pathFor(locale,'contact')}>{t.demo}</Link></div></section>
   </>
+}
+
+function DockSimulation({locale}:{locale:Locale}){
+  const t=messages[locale]; const [done,setDone]=useState(false)
+  const expected=48; const read=done?48:46
+  return <div className="ts-console">
+    <div className="ts-console-head"><div><span className="ts-console-context">TAGSENSE / DOCK</span><h3>{t.example}</h3></div><ShieldCheck size={26} aria-hidden="true"/></div>
+    <div className="ts-console-tags"><span>CD-01</span><span>DOCK-07</span><span>LOAD-98471</span></div>
+    <div className="ts-console-metrics">{[[t.expected,expected],[t.read,read],[t.missing,expected-read]].map(([label,n])=><div key={label}><span>{label}</span><strong>{n}</strong></div>)}</div>
+    <div className="ts-console-progress" role="progressbar" aria-label={t.read} aria-valuemin={0} aria-valuemax={expected} aria-valuenow={read}><div style={{width:`${read/expected*100}%`}}/></div>
+    <div className={'ts-console-status '+(done?'is-done':'')} role="status">{done?<CheckCircle2 size={20}/>:<RadioTower size={20}/>}<span>{done?t.complete:t.alert}</span></div>
+    <button className="btn btn-secondary ts-simulate" onClick={()=>setDone(v=>!v)}>{done?t.reset:t.validate}</button>
+    <small>{t.assist}</small>
+  </div>
 }

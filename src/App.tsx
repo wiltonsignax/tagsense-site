@@ -1,21 +1,23 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { routeSlugs, modules, type Locale, type ModuleKey } from './content/site'
 import { HomePage } from './pages/HomePage'
-import { PlatformPage } from './pages/PlatformPage'
-import { ModulePage } from './pages/ModulePage'
-import { HowPage } from './pages/HowPage'
-import { TechnologyPage } from './pages/TechnologyPage'
-import { BenefitsPage } from './pages/BenefitsPage'
-import { ImplementationPage } from './pages/ImplementationPage'
-import { InvestorsPage } from './pages/InvestorsPage'
-import { AboutPage } from './pages/AboutPage'
-import { ContactPage } from './pages/ContactPage'
-import { NotFoundPage } from './pages/NotFoundPage'
+const PlatformPage = lazy(() => import('./pages/PlatformPage').then(m => ({default:m.PlatformPage})))
+const ModulePage = lazy(() => import('./pages/ModulePage').then(m => ({default:m.ModulePage})))
+const HowPage = lazy(() => import('./pages/HowPage').then(m => ({default:m.HowPage})))
+const TechnologyPage = lazy(() => import('./pages/TechnologyPage').then(m => ({default:m.TechnologyPage})))
+const BenefitsPage = lazy(() => import('./pages/BenefitsPage').then(m => ({default:m.BenefitsPage})))
+const ImplementationPage = lazy(() => import('./pages/ImplementationPage').then(m => ({default:m.ImplementationPage})))
+const InvestorsPage = lazy(() => import('./pages/InvestorsPage').then(m => ({default:m.InvestorsPage})))
+const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({default:m.AboutPage})))
+const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({default:m.ContactPage})))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({default:m.NotFoundPage})))
 
 function LocaleApp({locale}:{locale:Locale}) {
   const s=routeSlugs[locale]
   return <Layout locale={locale}>
+    <Suspense fallback={<div className="ts-route-loading" role="status" aria-label={locale==='pt'?'Carregando':locale==='en'?'Loading':'Cargando'}><span/></div>}>
     <Routes>
       <Route index element={<HomePage locale={locale}/>}/>
       <Route path={s.platform} element={<PlatformPage locale={locale}/>}/>
@@ -29,6 +31,7 @@ function LocaleApp({locale}:{locale:Locale}) {
       {modules.map((m:ModuleKey)=><Route key={m} path={`${s.modules}/${m}`} element={<ModulePage locale={locale} module={m}/>}/>)}
       <Route path="*" element={<NotFoundPage locale={locale}/>}/>
     </Routes>
+    </Suspense>
   </Layout>
 }
 

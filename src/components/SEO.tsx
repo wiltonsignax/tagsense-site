@@ -24,7 +24,7 @@ export function SEO({ locale, title, description, path }: { locale: Locale; titl
     upsertMeta('meta[property="og:description"]',{property:'og:description',content:description})
     upsertMeta('meta[property="og:type"]',{property:'og:type',content:'website'})
     upsertMeta('meta[property="og:url"]',{property:'og:url',content:`${base}${path}`})
-    upsertMeta('meta[property="og:image"]',{property:'og:image',content:`${base}/media/cover_detail_bg.png`})
+    upsertMeta('meta[property="og:image"]',{property:'og:image',content:`${base}/media/logistics-dock.webp`})
     upsertMeta('meta[name="twitter:card"]',{name:'twitter:card',content:'summary_large_image'})
     upsertLink('canonical',{rel:'canonical',href:`${base}${path}`})
     ;(['pt','en','es'] as Locale[]).forEach(l => upsertLink(`alt-${l}`,{rel:'alternate',hreflang:langTag(l),href:`${base}${switchLocalePath(path,l)}`}))
