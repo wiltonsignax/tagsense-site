@@ -41,7 +41,7 @@ export function Layout({ locale, children }: { locale: Locale; children: ReactNo
       <header className={`header ${scrolled ? 'scrolled' : ''}`}>
         <div className="container nav">
           <Link className="brand" to={pathFor(locale, 'home')} aria-label="TagSense home">
-            <img className="brand-logo" src="/media/tagsense-logo-header.webp" alt="TagSense" />
+            <img className="brand-logo" src="/media/tagsense-brand-2026.webp" alt="TagSense" />
           </Link>
 
           <nav className="nav-links" aria-label="Main navigation">
@@ -124,7 +124,7 @@ function Footer({locale}:{locale:Locale}) {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <img className="footer-logo" src="/media/tagsense-logo-header.webp" alt="TagSense" />
+          <img className="footer-logo" src="/media/tagsense-brand-2026.webp" alt="TagSense" />
           <p>{c.hero.subtitle}</p>
           <small>© {new Date().getFullYear()} TagSense.</small>
         </div>
