@@ -47,13 +47,13 @@ export function HomePage({locale}:{locale:Locale}) {
     </section>
     <section className="ts-proof section">
       <div className="container ts-proof-grid">
-        <div><span className="ts-kicker">WMS + RFID + EDGE</span><h2>{t.proof}</h2><p className="lead">{t.proofBody}</p><Link className="text-link" to={modulePath(locale,'dock')}>TagSense Dock <RadioTower size={18}/></Link></div>
+        <div><span className="ts-kicker">WMS + RFID + EDGE</span><h2>{t.proof}</h2><p className="lead">{t.proofBody}</p><Link className="text-link" to={modulePath(locale,'dock')}>TagSense {c.modules.dock.name} <RadioTower size={18}/></Link></div>
         <DockSimulation locale={locale}/>
       </div>
     </section>
     <section className="section ts-module-section">
       <div className="container">
-        <div className="section-head"><div><span className="ts-kicker">TAGSENSE PLATFORM</span><h2>{t.modules}</h2></div><p>{t.modulesBody}</p></div>
+        <div className="section-head"><div><span className="ts-kicker">{locale==='pt'?'PLATAFORMA TAGSENSE':locale==='en'?'TAGSENSE PLATFORM':'PLATAFORMA TAGSENSE'}</span><h2>{t.modules}</h2></div><p>{t.modulesBody}</p></div>
         <div className="ts-featured">{featured.map(({key,Icon})=><Link key={key} to={modulePath(locale,key)} className="ts-featured-card"><span className="ts-feature-icon"><Icon size={30}/></span><strong>TagSense {c.modules[key].name}</strong><p>{c.modules[key].short}</p><span className="ts-feature-label">{t.more}</span></Link>)}</div>
         <ModuleGrid locale={locale} exclude={featured.map(x=>x.key)}/>
       </div>
@@ -61,10 +61,10 @@ export function HomePage({locale}:{locale:Locale}) {
     <section className="ts-field section">
       <div className="container ts-field-grid">
         <figure><img src="/media/logistics-inventory.webp" alt={locale==='pt'?'Imagem conceitual de uma conferência com coletor RFID':locale==='en'?'Concept image of handheld RFID verification':'Imagen conceptual de verificación con colector RFID'} width="1672" height="941" loading="lazy"/><figcaption>RFID / EDGE / WMS</figcaption></figure>
-        <div><span className="ts-kicker"><Unplug size={18}/> CONNECTED OPERATIONS</span><h2>{t.field}</h2><p className="lead">{t.fieldBody}</p><Link className="btn btn-secondary" to={pathFor(locale,'technology')}>{t.fieldCta}</Link></div>
+        <div><span className="ts-kicker"><Unplug size={18}/> {locale==='pt'?'OPERAÇÕES CONECTADAS':locale==='en'?'CONNECTED OPERATIONS':'OPERACIONES CONECTADAS'}</span><h2>{t.field}</h2><p className="lead">{t.fieldBody}</p><Link className="btn btn-secondary" to={pathFor(locale,'technology')}>{t.fieldCta}</Link></div>
       </div>
     </section>
-    <section className="section flow-stage"><div className="container"><div className="section-head"><div><span className="ts-kicker">{c.flow.eyebrow}</span><h2>{c.flow.title}</h2></div><p>{t.modulesBody}</p></div><Flow locale={locale}/></div></section>
+    <section className="section flow-stage"><div className="container"><div className="section-head"><div><span className="ts-kicker">{c.flow.eyebrow}</span><h2>{c.flow.title}</h2></div><p>{locale==='pt'?'Veja como uma mercadoria percorre o centro de distribuição e como cada etapa gera contexto para a próxima.':locale==='en'?'Follow a shipment through the distribution center and see how each step creates context for the next.':'Siga una mercancía por el centro de distribución y vea cómo cada etapa genera contexto para la siguiente.'}</p></div><Flow locale={locale}/></div></section>
     <section className="section home-architecture"><div className="container"><div className="section-head"><div><span className="ts-kicker">{c.architecture.eyebrow}</span><h2>{c.architecture.title}</h2></div><p>{c.architecture.subtitle}</p></div><div className="surface home-architecture-surface"><Architecture locale={locale}/></div></div></section>
     <section className="section compact home-final-cta"><div className="container ts-final"><div className="home-final-cta-icon"><Boxes size={32}/></div><div><span className="ts-kicker">TAGSENSE</span><h2>{t.pilot}</h2><p>{t.pilotBody}</p></div><Link className="btn btn-primary" to={pathFor(locale,'contact')}>{t.demo}</Link></div></section>
   </>
@@ -74,7 +74,7 @@ function DockSimulation({locale}:{locale:Locale}){
   const t=messages[locale]; const [done,setDone]=useState(false)
   const expected=48; const read=done?48:46
   return <div className="ts-console">
-    <div className="ts-console-head"><div><span className="ts-console-context">TAGSENSE / DOCK</span><h3>{t.example}</h3></div><ShieldCheck size={26} aria-hidden="true"/></div>
+    <div className="ts-console-head"><div><span className="ts-console-context">TAGSENSE / {getCopy(locale).modules.dock.name.toUpperCase()}</span><h3>{t.example}</h3></div><ShieldCheck size={26} aria-hidden="true"/></div>
     <div className="ts-console-tags"><span>CD-01</span><span>DOCK-07</span><span>LOAD-98471</span></div>
     <div className="ts-console-metrics">{[[t.expected,expected],[t.read,read],[t.missing,expected-read]].map(([label,n])=><div key={label}><span>{label}</span><strong>{n}</strong></div>)}</div>
     <div className="ts-console-progress" role="progressbar" aria-label={t.read} aria-valuemin={0} aria-valuemax={expected} aria-valuenow={read}><div style={{width:`${read/expected*100}%`}}/></div>

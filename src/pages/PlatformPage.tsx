@@ -28,7 +28,7 @@ export function PlatformPage({locale}:{locale:Locale}) {
       body={locale==='pt'?'EPC, antena, sequência, horário, localização, carga ativa e regras operacionais são combinados para transformar sinais RFID em eventos físicos confiáveis.':locale==='en'?'EPC, antenna, sequence, timestamp, location, active load and operational rules are combined to turn RFID signals into trusted physical events.':'EPC, antena, secuencia, hora, ubicación, carga activa y reglas operativas se combinan para convertir señales RFID en eventos físicos confiables.'}
       image="/media/logistics-dock.webp"
       href={modulePath(locale,'connect')}
-      cta={locale==='pt'?'Conhecer Connect':locale==='en'?'Explore Connect':'Conocer Connect'}
+      cta={locale==='pt'?'Conhecer Integrações':locale==='en'?'Explore Connect':'Conocer Connect'}
       icon={Waypoints}
       meta={['EPC','RSSI','Timestamp','Rules']}
     />
@@ -39,12 +39,12 @@ export function PlatformPage({locale}:{locale:Locale}) {
     </div></section>
 
     <FeatureBanner
-      eyebrow="TAGSENSE DOCK"
+      eyebrow={`TAGSENSE ${c.modules.dock.name.toUpperCase()}`}
       title={locale==='pt'?'Comece por um ponto onde o ROI pode ser medido.':locale==='en'?'Start where ROI can be measured.':'Empiece donde el ROI puede medirse.'}
       body={locale==='pt'?'A doca é a porta de entrada comercial: escopo controlado, integração objetiva e indicadores claros de erro, tempo e retrabalho.':locale==='en'?'The dock is the commercial entry point: controlled scope, focused integration and clear indicators for errors, time and rework.':'El muelle es el punto de entrada comercial: alcance controlado, integración objetiva e indicadores claros de error, tiempo y retrabajo.'}
       image="/media/logistics-dock.webp"
       href={modulePath(locale,'dock')}
-      cta={locale==='pt'?'Ver Dock':locale==='en'?'View Dock':'Ver Dock'}
+      cta={locale==='pt'?'Ver Docas':locale==='en'?'View Dock':'Ver Dock'}
       icon={RadioTower}
       reverse
       meta={['POC','Land & Expand',locale==='pt'?'Mensurável':locale==='en'?'Measurable':'Medible']}

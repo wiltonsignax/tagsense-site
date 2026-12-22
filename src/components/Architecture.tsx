@@ -7,7 +7,7 @@ export function Architecture({locale}:{locale:Locale}) {
   return <div className="architecture">
     <div className="arch-box"><DatabaseZap size={32} style={{color:'var(--blue-2)',marginBottom:12}}/><strong>{a.systems}</strong><p>{locale==='pt'?'Pedidos · Notas · Cargas · Status':locale==='en'?'Orders · Invoices · Loads · Status':'Pedidos · Notas · Cargas · Estados'}</p></div>
     <div className="arch-stack">
-      <div className="arch-box"><ArrowDownUp size={26} style={{color:'var(--blue-2)',marginBottom:8}}/><strong>TagSense <span className="accent">Connect</span></strong><p>{a.connect}</p></div>
+      <div className="arch-box"><ArrowDownUp size={26} style={{color:'var(--blue-2)',marginBottom:8}}/><strong>TagSense <span className="accent">{getCopy(locale).modules.connect.name}</span></strong><p>{a.connect}</p></div>
       <div className="arch-box"><Cloud size={26} style={{color:'var(--blue-2)',marginBottom:8}}/><strong>TagSense <span className="accent">Cloud</span></strong><p>{a.cloud}</p></div>
       <div className="arch-box"><ServerCog size={26} style={{color:'var(--blue-2)',marginBottom:8}}/><strong>TagSense <span className="accent">Edge</span></strong><p>{a.edge}</p></div>
     </div>
